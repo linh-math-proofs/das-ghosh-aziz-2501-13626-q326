@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "A Counterexample to a Countability Problem for Statistically Characterized Subgroups"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -17,7 +18,15 @@ keywords:
   - "formal verification"
 references:
   - type: article
-    title: "Statistically characterized subgroups of the circle"
+    title: "Statistically characterized subgroups related to some non-arithmetic sequence of integers II (a quest for countable subgroups)"
+    authors:
+      - given-names: "Pratulananda"
+        family-names: "Das"
+      - given-names: "Ayan"
+        family-names: "Ghosh"
+      - given-names: "Tamim"
+        family-names: "Aziz"
+    year: 2025
     identifiers:
       - type: other
         value: "arXiv:2501.13626"
