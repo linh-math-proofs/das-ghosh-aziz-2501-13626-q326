@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "A Counterexample to a Countability Problem for Statistically Characterized Subgroups"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Disproves Problem 3.26 of Das, Ghosh, and Aziz (J. Lond. Math. Soc. 2025; arXiv:2501.13626) by constructing an explicit non-weakly-density-lifting-invariant arithmetic sequence whose statistically characterized subgroup of the circle group has cardinality continuum, formally verified in Lean 4."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "Statistically characterized subgroups of the circle"
+    identifiers:
+      - type: other
+        value: "arXiv:2501.13626"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2501.13626"
