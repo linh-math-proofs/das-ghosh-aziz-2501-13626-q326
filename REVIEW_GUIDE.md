@@ -1,7 +1,8 @@
-# Review guide: A Counterexample to a Countability Problem for Statistically Characterized Subgroups
+# Review guide: Weak Density-Lifting Invariance, Mesoscopic Blocks, and Uncountable Statistically Characterized Subgroups
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24985491](https://doi.org/10.5281/zenodo.24985491)
 - **Source problem:** [arXiv:2501.13626](https://arxiv.org/abs/2501.13626)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `DasGhoshAziz2501Q326.main_target`
 - **Exported answer/definition(s):** `DasGhoshAziz2501Q326.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -136,22 +137,53 @@ end DasGhoshAziz2501Q326
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `DasGhoshAziz2501Q326.HasDensityZero` | Natural density zero d(S) = 0 (equivalently upper density 0 on initial segments {0, ..., n}) |
+| `DasGhoshAziz2501Q326.blockStart` | Cumulative block start N_k = sum_{i=0}^{k-1} w_i with w_i = q_{i+1} - 1 |
+| `DasGhoshAziz2501Q326.ArithmeticSequence` | Arithmetic sequence (a_k) with ratios q_{k+1} = a_{k+1}/a_k >= 2 and canonical block sequence (d_n) |
+| `DasGhoshAziz2501Q326.shiftedBack` | Left-shifted index set A - m = {k ∈ N_0 : k + m ∈ A} |
+| `DasGhoshAziz2501Q326.liftedSet` | Lifted block union L(A) = ⋃_{k ∈ A} [N_k, N_{k+1}) ∩ Z |
+| `DasGhoshAziz2501Q326.WeaklyDLI` | Weak density-lifting invariance (weakly dli): existence of infinite A with d(L(A - m)) = 0 for all m >= 0 |
+| `DasGhoshAziz2501Q326.StatisticallyConvergesToZero` | Statistical convergence to 0 in T = R/Z |
+| `DasGhoshAziz2501Q326.StatisticallyCharacterized` | Statistically characterized subgroup t^s_{(d_n)}(T) |
+| `DasGhoshAziz2501Q326.Characterized` | Classically characterized subgroup t_{(a_k)}(T) |
+| `DasGhoshAziz2501Q326.not_weaklyDLI_iff_exp_growth` | Theorem 1(1), equivalence (i) <=> (iii): ¬(weakly dli) iff uniform g-step exponential growth N_k <= lambda N_{k+g} |
+| `DasGhoshAziz2501Q326.not_weaklyDLI_iff_bounded_shift` | Theorem 1(1), equivalence (i) <=> (ii): ¬(weakly dli) iff uniform finite shift bound g >= 1 |
+| `DasGhoshAziz2501Q326.hasDensityZero_liftedSet_iff_of_not_weaklyDLI` | Theorem 1(2): under ¬(weakly dli), d(L(D)) = 0 iff w_k / N_{k+1} -> 0 along k ∈ D |
+| `DasGhoshAziz2501Q326.cantorEmbed` | Cantor-series embedding Phi : {0, 1}^D -> T, s |-> pi(sum_{k ∈ D} s_k / a_{k+1}) |
+| `DasGhoshAziz2501Q326.continuum_embedding_of_divergent_null_lift` | Theorem 1(3): injectivity of Phi into t^s_{(d_n)}(T) ∩ t_{(a_k)}(T) and uncountability on any infinite q-divergent null-lift set D |
+| `DasGhoshAziz2501Q326.sigma` | Exponent bijection sigma(3j+1)=2j+1, sigma(3j+2)=4j+2, sigma(3j+3)=4j+4 on N_{>= 1} |
+| `DasGhoshAziz2501Q326.dyadicSeq` | Theorem 2 counterexample arithmetic sequence with permuted dyadic ratios q_n = 2^{sigma(n)} |
+| `DasGhoshAziz2501Q326.tripleSet` | Mesoscopic block index set D = {3j : j ∈ N_0} |
+| `DasGhoshAziz2501Q326.theorem_1_summary` | Combined Theorem 1 (Parts 1, 2, and 3) |
+| `DasGhoshAziz2501Q326.theorem_2_summary` | Combined Theorem 2 (bijection onto {2^m : m >= 1}, 2 N_k < N_{k+2}, ¬WeaklyDLI, continuum embedding, uncountability) |
+| `DasGhoshAziz2501Q326.MainStatement` | Problem 3.26 of Das-Ghosh-Aziz (JLMS 2025): every non-weakly-dli arithmetic sequence has countable t^s_{(d_n)}(T) |
+| `DasGhoshAziz2501Q326.answer` | Boolean witness false (negative resolution of Problem 3.26) |
+| `DasGhoshAziz2501Q326.main_target` | Top-level verified disproof ¬ MainStatement |
+
+- **Formalized scope:** Proves ¬ DasGhoshAziz2501Q326.MainStatement (with answer := false) together with the full statements of Theorem 1 (theorem_1_summary) and Theorem 2 (theorem_2_summary) with no parameter restrictions, verified independently using only standard Lean axioms.
+- **Mechanization boundary:** The full proofs of Theorem 1 (exact multi-step growth characterization of weak dli, pointwise null-lift characterization under failure of weak dli, and the telescoping Cantor-series continuum embedding into t^s_{(d_n)}(T) ∩ t_{(a_k)}(T)), Theorem 2 (the dyadic ratio permutation witness dyadicSeq), and the direct negation of Problem 3.26 (main_target with answer := false) are completely mechanized in Lean across Defs.lean, WeakDLI.lean, ContinuumEmbedding.lean, DyadicPermutation.lean, and Solution.lean using only standard axioms. Only Remark 3 (combining Theorem 1 with published results from Das-Ghosh 2024 and Das-Ghosh-Aziz 2025/2026 to state the complete countability dichotomy and consequence for Problem 3.25) is a prose-level literature synthesis.
+- **Statement divergences from source paper:** Three minor presentation notes with zero loss of generality: (1) Both the Research Note and Lean prove Theorem 1, Theorem 2, and the exact negation of Problem 3.26 (MainStatement) for all arithmetic sequences with no parameter restrictions; for cardinality in Theorem 1(3) and Theorem 2, the Research Note records |t^s_{(d_n)}(T) ∩ t_{(a_k)}(T)| = c via Cantor-Bernstein from the injection {0,1}^D -> t^s_{(d_n)}(T) ∩ t_{(a_k)}(T) ⊆ T, whereas Lean proves injectivity of cantorEmbed S D : (D -> Bool) -> AddCircle 1, image inclusion in StatisticallyCharacterized S ∩ Characterized S, and ¬ Countable {x : AddCircle (1 : ℝ) // x ∈ StatisticallyCharacterized S}. (2) Defs.lean uses 0-based block indices k ∈ ℕ and initial segments {0, ..., n} of length n + 1, equivalent to the 1-based convention of Das-Ghosh-Aziz (2025) up to a shift by 1 that preserves zero natural density, weak dli, and t^s_{(d_n)}(T) identically. (3) Remark 3 in the Research Note (combining Theorem 1 with the published JLMS countability characterization summarized in arXiv:2605.16577, Theorem 1.19, and Das-Ghosh 2024, Corollary 2.4) is a prose-level literature synthesis not formalized in Lean.
 
 ## 3. Proof architecture and module map
 
-Total Lean source: **3 modules** (**957 lines**).
+Defs.lean defines HasDensityZero, blockStart, ArithmeticSequence, shiftedBack, liftedSet, WeaklyDLI, StatisticallyCharacterized, and MainStatement. WeakDLI.lean establishes block-index partitioning, density-zero closure properties, the exact equivalences not_weaklyDLI_iff_bounded_shift and not_weaklyDLI_iff_exp_growth (Theorem 1(1)), and the strong-induction prefix domination yielding hasDensityZero_liftedSet_iff_of_not_weaklyDLI (Theorem 1(2)). ContinuumEmbedding.lean builds the telescoping Cantor-series map cantorEmbed and proves injectivity, membership in StatisticallyCharacterized S ∩ Characterized S, and uncountability on any infinite q-divergent null-lift set (continuum_embedding_of_divergent_null_lift, Theorem 1(3)). DyadicPermutation.lean constructs the exponent bijection sigma and sequence dyadicSeq, proves dyadicQ_bijOn, two_mul_blockStart_lt_add_two, dyadicSeq_not_weaklyDLI, dyadicSeq_hasDensityZero_triples, and dyadicSeq_counterexample (Theorem 2), and Solution.lean bundles theorem_1_summary, theorem_2_summary, and main_target.
+
+Total Lean source: **6 modules** (**2,515 lines**).
 
 | module | lines | key declarations / role |
 |---|---:|---|
 | [`Challenge.lean`](Challenge.lean) | 108 | `HasDensityZero` (L19), `blockStart` (L26), `ArithmeticSequence` (L32), `shiftedBack` (L45), `liftedSet` (L49), `WeaklyDLI` (L53), +10 more |
+| [`ContinuumEmbedding.lean`](ContinuumEmbedding.lean) | 758 | ContinuumEmbedding: Telescoping Cantor-Series Embedding on Divergent Null-Lift Sets — `Characterized` (L40), `two_pow_le_a` (L43), `a_pos` (L50), `a_dvd_of_le` (L54), `a_le_of_le` (L65), `tailWeight` (L71), +19 more |
 | [`Defs.lean`](Defs.lean) | 83 | `HasDensityZero` (L19), `blockStart` (L26), `ArithmeticSequence` (L32), `shiftedBack` (L45), `liftedSet` (L49), `WeaklyDLI` (L53), +5 more |
-| [`Solution.lean`](Solution.lean) | 766 | Explicit Counterexample Sequence — `answer` (L758), `main_target` (L760) |
+| [`DyadicPermutation.lean`](DyadicPermutation.lean) | 516 | DyadicPermutation: Disproof of Problem 3.26 via Permutation of `{2^m : m ≥ 1}` — `sigma` (L39), `sigmaInv` (L53), `sigma_three_mul_add_one` (L64), `sigma_three_mul_add_two` (L70), `sigma_three_mul_add_three` (L78), `sigma_pos` (L86), +25 more |
+| [`Solution.lean`](Solution.lean) | 104 | Solution: Disproof of Problem 3.26 and Characterization of Weak DLI — `theorem_1_summary` (L49), `theorem_2_summary` (L76), `answer` (L95), `main_target` (L98) |
+| [`WeakDLI.lean`](WeakDLI.lean) | 946 | WeakDLI: Growth Characterization of Weak DLI and Null-Lift Sets — `blockLen` (L42), `blockStart_zero` (L45), `blockStart_succ` (L48), `blockLen_pos` (L52), `blockStart_lt_succ` (L56), `blockStart_strictMono` (L62), +25 more |
 
 ## 4. Verification checks and anti-cheating scan
 
-- **Static forbidden-token scan:** `files=3 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
+- **Static forbidden-token scan:** `files=6 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
 - **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (Python 3 standard library only) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).

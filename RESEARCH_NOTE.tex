@@ -1,0 +1,266 @@
+\documentclass[reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=1.12in,vmargin=1.02in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,
+  pdftitle={Weak Density-Lifting Invariance, Mesoscopic Blocks, and Uncountable Statistically Characterized Subgroups},
+  pdfauthor={Linh V. H. Le}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cfracc}{\mathfrak{c}}
+
+\title[Weak DLI and Statistically Characterized Subgroups]{Weak Density-Lifting Invariance, Mesoscopic Blocks, and Uncountable Statistically Characterized Subgroups}
+
+\author{Linh V. H. Le}
+\address{Unaffiliated, USA}
+\email{vhlinhle@gmail.com}
+
+\subjclass[2020]{Primary 22B05; Secondary 11B05, 40A05}
+\keywords{Circle group, statistically characterized subgroup, arithmetic sequence, weak density-lifting invariance, natural density}
+
+\begin{document}
+
+\begin{abstract}
+Das, Ghosh, and Aziz (\emph{J. Lond. Math. Soc.} 112(6), 2025; \texttt{arXiv:2501.13626}, Problem~3.26) asked whether the statistically characterized subgroup $t^s_{(d_n)}(\mathbb{T})$ of the canonical block sequence $(d_n)$ is countable whenever the arithmetic sequence $(a_k)$ fails weak density-lifting invariance (weak dli). We answer this in the negative. We show that weak dli fails if and only if the cumulative block starts satisfy $N_k \le \lambda N_{k+g}$ ($\lambda < 1$) for some $g \ge 1$, under which $d(L(D)) = 0$ holds if and only if $w_k/N_{k+1} \to 0$ along $D$. Pairing this with a Cantor-series embedding on $q$-divergent null-lift sets, we permute $\{2^m : m \ge 1\}$ to satisfy $N_k < \frac{1}{2} N_{k+2}$ (not weakly dli) while attaining $|t^s_{(d_n)}(\mathbb{T}) \cap t_{(a_k)}(\mathbb{T})| = \mathfrak{c}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Statistically characterized subgroups of the circle extend classical characterized subgroups by replacing ordinary convergence with statistical convergence in the sense of \v{S}al\'at~\cite{Sa80}. Following Dikranjan, Das, and Bose~\cite{DDB20}, on $\T = \R/\Z$ (with quotient map $\pi\colon \R \to \T$ and circle norm $\|x\| = \inf_{z \in \Z}|y - z|$ for $x = \pi(y)$), an integer sequence $(u_n)_{n \ge 0}$ defines $t_{(u_n)}(\T) = \{x \in \T : \|u_n x\| \to 0\}$ and $t^s_{(u_n)}(\T) = \{x \in \T : d(\{n \in \N_0 : \|u_n x\| \ge \varepsilon\}) = 0 \text{ for all } \varepsilon > 0\}$, where $\N_0 = \{0, 1, 2, \dots\}$, $\overline{d}(S) = \limsup_{n \to \infty} |S \cap \{0, \dots, n\}|/(n+1)$, and $d(S) = 0$ means $\overline{d}(S) = 0$. Every \emph{arithmetic sequence} $1 = a_0 < a_1 < \cdots$ ($a_k \mid a_{k+1}$, ratios $q_{k+1} = a_{k+1}/a_k \ge 2$) satisfies $|t^s_{(a_k)}(\T)| = \cfracc$~\cite{DDB20}. Its block lengths $w_k = q_{k+1} - 1 \ge 1$ and cumulative starts $N_0 = 0$, $N_{k+1} = \sum_{i=0}^k w_i$ partition $\N_0$ into blocks $I_k = [N_k, N_{k+1}) \cap \Z$ and define the canonical block sequence $d_n = r a_k$ for the unique $n = N_k + r - 1$ ($k = k(n) \in \N_0$, $1 \le r < q_{k+1}$). Das and Ghosh introduced $(d_n)$ in~\cite{DG24}, proving $t_{(d_n)}(\T) = \pi(\bigcup_{k \ge 0} a_k^{-1}\Z)$ is countable~\cite[Corollary~2.4]{DG24}, and initiated $t^s_{(d_n)}(\T)$ in~\cite{DG25} (\cite[Theorem~2.14, Problem~2.16]{DG25}).
+
+For $A \subseteq \N_0$ and $m \in \N_0$, set $L(A) = \bigcup_{k \in A} I_k$ and $A - m = \{k \in \N_0 : k + m \in A\}$; $(a_k)$ is \emph{weakly density-lifting invariant} (\emph{weakly dli}; \cite[Definition~3.2]{DGA25}) if some infinite $A \subseteq \N_0$ satisfies $d(L(A-m)) = 0$ for all $m \in \N_0$. (Passing to the $1$-based indexing $j = k+1$ of~\cite{DGA25}, where $b_j = q_j$ and $L_{\text{1-based}}(A+1) = L(A)+1$, shifts subsets by $1$ and leaves zero density, weak dli, and $t^s_{(d_n)}(\T)$ unchanged.) Das, Ghosh, and Aziz~\cite{DGA25} showed that weak dli---implied by $w_k/N_{k+1} \to 0$ (\cite[Proposition~3.6, Corollary~3.7]{DGA25})---forces $|t^s_{(d_n)}(\T)| = \cfracc$ (\cite[Theorem~3.8]{DGA25}), whereas \emph{strong non-dli} ($\overline{d}(L(A)) > 0$ for every infinite $A$) forces $t^s_{(d_n)}(\T) = t_{(d_n)}(\T)$, hence countability (\cite[Theorem~3.17, Corollary~3.18]{DGA25}). Strong non-dli was verified via $q_{k+1} \ge \alpha \sum_{i=1}^k q_i$ ($\alpha > 0$) in~\cite[Proposition~3.12]{DGA25} and via the $1$-step bound $N_{k+1} \ge \tau N_k$ ($\tau > 1$) in Weber~\cite[Theorem~3.1]{We25}. Since every non-weakly-dli example in~\cite{DGA25}---notably $q_n = 2^n$ (\cite[Examples~3.13, 3.19]{DGA25})---satisfied these $1$-step bounds, Das, Ghosh, and Aziz asked in \textbf{Problem~3.26} of~\cite{DGA25} (\texttt{arXiv:2501.13626}, p.~23): \emph{Is $t^s_{(d_n)}(\T)$ countable whenever $(a_k)$ is not weakly dli?}
+
+We answer this negatively by establishing exact characterizations of weak dli and null-lift sets, paired with a short self-contained proof of the divergent null-lift continuum embedding into $t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)$ (crediting Das, Ghosh, and Aziz~\cite[Lemmas~3.7 and~3.8]{DGA26} for the continuum-size criterion on arithmetic-type sequences via Cantor series supported on $D$).
+
+\begin{theorem}\label{thm:char}
+Let $(a_k)_{k \ge 0}$ be an arithmetic sequence with ratios $q_{k+1}$, block lengths $w_k$, cumulative block starts $N_k$, and canonical block sequence $(d_n)_{n \ge 0}$.
+\begin{enumerate}
+  \item \emph{(Exact characterization of weak dli.)} The following are equivalent:
+  \begin{enumerate}
+    \item[(i)] $(a_k)$ is not weakly density-lifting invariant;
+    \item[(ii)] there exists an integer $g \ge 1$ such that no infinite set $A \subseteq \N_0$ satisfies $d(L(A-m)) = 0$ for all $0 \le m < g$;
+    \item[(iii)] there exist an integer $g \ge 1$, a constant $\lambda \in (0,1)$, and $k_0 \in \N_0$ such that $N_k \le \lambda N_{k+g}$ for all $k \ge k_0$ (equivalently, $\limsup_{k \to \infty} N_k / N_{k+g} < 1$).
+  \end{enumerate}
+  \item \emph{(Null-lift sets under failure of weak dli.)} If $(a_k)$ is not weakly dli, then a subset $D \subseteq \N_0$ satisfies $d(L(D)) = 0$ if and only if
+  \[
+    \lim_{\substack{k \to \infty \\ k \in D}} \frac{w_k}{N_{k+1}} = 0
+  \]
+  (understood vacuously when $D$ is finite).
+  \item \emph{(Divergent null-lift continuum embedding; cf.~\cite[Lemmas~3.7 and~3.8]{DGA26}.)} For any arithmetic sequence $(a_k)$, if there exists an infinite set $D \subseteq \N_0$ such that $\lim_{k \in D} q_{k+1} = \infty$ and $d(L(D)) = 0$, then
+  \[
+    \bigl|t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)\bigr| = \cfracc.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:char} exposes why $1$-step exponential growth is misleadingly rigid. At $g = 1$, the bound $N_k \le \lambda N_{k+1}$ forces $w_k / N_{k+1} = 1 - N_k / N_{k+1} \ge 1 - \lambda > 0$ for all $k \ge k_0$, ruling out every infinite null-lift set by Theorem~\ref{thm:char}(2) and forcing countability by~\cite[Corollary~3.18]{DGA25}. At $g = 2$, however, macroscopic blocks can alternate with \emph{mesoscopic} blocks satisfying $1 \ll w_k = o(N_{k+1})$---in fact, this already occurs after permuting the dyadic ratio sequence $q_n = 2^n$ of~\cite[Examples~3.13 and~3.19]{DGA25}.
+
+\begin{theorem}\label{thm:counterexample}
+Define $(a_k)_{k \ge 0}$ by $a_0 = 1$ and $a_{k+1} = a_k q_{k+1}$, where for all $j \in \N_0$,
+\[
+  q_{3j+1} = 2^{2j+1}, \qquad q_{3j+2} = 2^{4j+2}, \qquad q_{3j+3} = 2^{4j+4}.
+\]
+Then $n \mapsto q_n$ ($n \ge 1$) is a bijection onto $\{2^m : m \ge 1\}$, and $(a_k)$ is not weakly density-lifting invariant (satisfying $N_k < \frac{1}{2} N_{k+2}$ for every $k \in \N_0$), yet $|t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)| = \cfracc$. In particular, $t^s_{(d_n)}(\T)$ is uncountable, answering Problem~3.26 of~\cite{DGA25} in the negative.
+\end{theorem}
+
+Thus merely permuting the ratios $q_n = 2^n$ leaves $t_{(d_n)}(\T) = \Z[\tfrac{1}{2}]/\Z$ unchanged and preserves failure of weak dli, while expanding $t^s_{(d_n)}(\T)$ from $\Z[\tfrac{1}{2}]/\Z$ to cardinality $\cfracc$.
+
+\section{Proof of Theorem~\ref{thm:char}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:char}]
+We prove the three parts in turn. Note throughout that $w_i \ge 1$ implies $N_{k+1} > N_k$ and $N_k \ge k$ for all $k \in \N_0$.
+
+\smallskip
+\noindent\emph{Part (1).}
+To show (iii) $\Rightarrow$ (ii), assume $N_k \le \lambda N_{k+g}$ for all $k \ge k_0$, where $g \ge 1$ and $\lambda \in (0,1)$, and suppose $A \subseteq \N_0$ satisfies $d(L(A-m)) = 0$ for every $0 \le m < g$. By finite subadditivity on initial segments, the finite union $U = \bigcup_{m=0}^{g-1} L(A-m)$ has $d(U) = 0$. For each $a \in A$ with $a \ge k_0 + g - 1$, set $k = a - g + 1 \ge k_0$. Every $m \in \{0, \dots, g-1\}$ gives $a - m \in A - m$, so $I_{a-m} \subseteq L(A-m) \subseteq U$; taking the union over $0 \le m < g$ telescopes the $g$ consecutive blocks $I_k, \dots, I_{k+g-1}$ into $[N_k, N_{k+g}) \cap \Z \subseteq U$. At $n_a = N_{k+g} - 1 = N_{a+1} - 1 \ge 0$, we therefore have
+\[
+  \frac{|U \cap \{0, \dots, n_a\}|}{n_a + 1}
+  \ge \frac{N_{k+g} - N_k}{N_{k+g}}
+  \ge 1 - \lambda > 0.
+\]
+If $A$ were infinite, then $n_a \ge a \to \infty$ along $a \in A$ would give $\overline{d}(U) \ge 1 - \lambda > 0$, contradicting $d(U) = 0$. Thus $A$ is finite.
+
+The implication (ii) $\Rightarrow$ (i) is immediate, since $d(L(A-m)) = 0$ for all $m \in \N_0$ restricts to $0 \le m < g$.
+
+To show $\neg\text{(iii)} \Rightarrow \neg\text{(i)}$, assume (iii) fails: for every $g \ge 1$, $\lambda \in (0,1)$, and $K \in \N_0$, there exists $k \ge K$ with $N_k > \lambda N_{k+g}$. Set $u_0 = 0$ and build strictly increasing sequences $(k_r)_{r \ge 1}$ and $(u_r)_{r \ge 1}$ recursively so that each window $[N_{k_r}, N_{u_r+1})$ is small relative to $N_{k_r}$ while simultaneously dwarfing all previous windows. Given $u_{r-1}$ ($r \ge 1$), apply $\neg\text{(iii)}$ with $g = r + 1$, $\lambda = r/(r+1)$, and $K = \max(u_{r-1} + 1,\, r N_{u_{r-1}+1} + 1)$ to pick $k_r \ge K$ satisfying $N_{k_r} > \frac{r}{r+1} N_{k_r+r+1}$, and set $u_r = k_r + r$. Then $u_r > k_r > u_{r-1}$ for all $r \ge 1$, while $N_{k_r} \ge k_r \ge K > r N_{u_{r-1}+1}$ gives $N_{u_{r-1}+1}/N_{k_r} < 1/r$ and
+\[
+  N_{u_r+1} - N_{k_r} = N_{k_r+r+1} - N_{k_r} < \left(\frac{r+1}{r} - 1\right) N_{k_r} = \frac{1}{r} N_{k_r}.
+\]
+Let $A = \{u_r : r \ge 1\}$ and fix any shift $m \in \N_0$. Since $(N_{k_r})_{r \ge 1}$ is strictly increasing and unbounded, every $n \ge N_{k_{\max(m,1)}}$ lies in $[N_{k_r}, N_{k_{r+1}})$ for a unique $r \ge \max(m,1)$. Consider any block index $u_i - m \in A - m$ ($i \ge 1$, $u_i \ge m$). If $i \ge r + 1$, then $m \le r < i$ gives $u_i - m > u_i - i = k_i \ge k_{r+1}$, so $N_{u_i-m} > N_{k_{r+1}} > n$ and $I_{u_i-m}$ misses $\{0, \dots, n\}$. All indices with $1 \le i \le r - 1$ satisfy $u_i - m \le u_{r-1}$ and therefore lie inside $[0, N_{u_{r-1}+1})$, contributing at most $N_{u_{r-1}+1}$ elements in total. Finally, for $i = r$, $0 \le m \le r$ yields $k_r = u_r - r \le u_r - m \le u_r$, so $I_{u_r-m} \subseteq [N_{k_r}, N_{u_r+1})$, contributing at most $N_{u_r+1} - N_{k_r}$ elements. Since $n + 1 > N_{k_r}$, summing these bounds yields
+\[
+  \frac{|L(A-m) \cap \{0, \dots, n\}|}{n+1}
+  < \frac{N_{u_{r-1}+1}}{N_{k_r}} + \frac{N_{u_r+1} - N_{k_r}}{N_{k_r}}
+  < \frac{2}{r}.
+\]
+As $n \to \infty$, we have $r \to \infty$, so $d(L(A-m)) = 0$ for every $m \in \N_0$; hence $(a_k)$ is weakly dli.
+
+\smallskip
+\noindent\emph{Part (2).}
+If $D$ is infinite and $d(L(D)) = 0$, evaluating initial-segment proportions at $n_k = N_{k+1} - 1$ ($k \in D$) immediately gives $w_k / N_{k+1} \le |L(D) \cap \{0, \dots, n_k\}|/(n_k+1) \to 0$.
+
+Conversely, suppose $(a_k)$ is not weakly dli. By Part~(1), there exist $g \ge 1$, $\lambda \in (0,1)$, and $k_0 \in \N_0$ such that $N_k \le \lambda N_{k+g}$ for all $k \ge k_0$. Uniform $g$-step geometric growth implies that cumulative block starts dominate their own partial sums: setting $C = g/(1-\lambda)$ and $S_K = \sum_{i=k_0}^{K-1} N_{i+1}$ for $K \ge k_0$, we verify $S_K \le C N_K$ by strong induction on $K \ge k_0$. For $k_0 \le K < k_0 + g$, there are fewer than $g$ summands, each at most $N_K$, so $S_K \le g N_K \le C N_K$. For $K \ge k_0 + g$, splitting off the last $g$ summands and applying the induction hypothesis at $K - g \ge k_0$ gives
+\[
+  S_K = S_{K-g} + \sum_{i=K-g}^{K-1} N_{i+1}
+  \le C N_{K-g} + g N_K
+  \le (C\lambda + g) N_K = C N_K.
+\]
+Now assume $\lim_{k \in D} w_k / N_{k+1} = 0$, and fix $\varepsilon > 0$. Choose $K_1 \ge \max(k_0, 1)$ such that $w_k \le \varepsilon N_{k+1}$ for every $k \in D$ with $k \ge K_1$. For any $n \ge N_{K_1}$, let $K = k(n) \ge K_1$, so $N_K \le n < N_{K+1}$. Splitting $L(D) \cap \{0, \dots, n\}$ across blocks $i < K_1$, blocks $K_1 \le i \le K - 1$, and block $K$: blocks $i < K_1$ contribute at most $N_{K_1}$ elements; blocks $i \in D$ with $K_1 \le i \le K - 1$ contribute at most $\varepsilon \sum_{i=K_1}^{K-1} N_{i+1} \le \varepsilon S_K \le C\varepsilon N_K \le C\varepsilon(n+1)$ elements; and block $K$ contributes $0$ if $K \notin D$, while if $K \in D$ it contributes $n + 1 - N_K$ elements, satisfying
+\[
+  \frac{n + 1 - N_K}{n + 1} = 1 - \frac{N_K}{n + 1} \le 1 - \frac{N_K}{N_{K+1}} = \frac{w_K}{N_{K+1}} \le \varepsilon.
+\]
+Dividing by $n + 1$ gives $|L(D) \cap \{0, \dots, n\}|/(n+1) \le N_{K_1}/(n+1) + (C+1)\varepsilon$ for all $n \ge N_{K_1}$, whence $\overline{d}(L(D)) \le (C+1)\varepsilon$. Letting $\varepsilon \to 0$ yields $d(L(D)) = 0$.
+
+\smallskip
+\noindent\emph{Part (3).}
+We give a short, self-contained elementary proof directly yielding the intersection $t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)$ (cf.~\cite[Lemmas~3.7 and~3.8]{DGA26} for the arithmetic-type setting). Let $D \subseteq \N_0$ be infinite with $\lim_{k \in D} q_{k+1} = \infty$ and $d(L(D)) = 0$. Observe first that $\N_0 \setminus D$ is infinite, since otherwise $\N_0 \setminus L(D) = L(\N_0 \setminus D)$ would be finite, contradicting $d(L(D)) = 0$. Because $a_n = a_{n-1} q_n \ge 2^n$ for all $n \ge 1$, the identity $(q_n - 1)/a_n = a_{n-1}^{-1} - a_n^{-1}$ telescopes for every $M \in \N_0$ to
+\begin{equation}\label{eq:telescope}
+  \sum_{n=M+1}^{\infty} \frac{q_n - 1}{a_n} = \frac{1}{a_M}.
+\end{equation}
+We encode each $s = (s_k)_{k \in D} \in \{0,1\}^D$ as a Cantor series supported on $D + 1$ (cf.~\cite{DI14}, \cite[Fact~2.1]{DGA25}, \cite[Lemmas~3.7 and~3.8]{DGA26}): set $c_{k+1}(s) = s_k$ for $k \in D$ and $c_{k+1}(s) = 0$ for $k \in \N_0 \setminus D$, and define
+\[
+  x(s) = \sum_{n=1}^{\infty} \frac{c_n(s)}{a_n} = \sum_{k \in D} \frac{s_k}{a_{k+1}},
+  \qquad
+  \Phi(s) = \pi(x(s)) \in \T.
+\]
+Since $0 \le c_n(s) \le 1 \le q_n - 1$, the series converges absolutely. Picking any $k_0 \in \N_0 \setminus D$, we have $c_{k_0+1}(s) = 0 \le (q_{k_0+1} - 1) - 1$, so~\eqref{eq:telescope} at $M = 0$ ($a_0 = 1$) gives $0 \le x(s) \le 1 - a_{k_0+1}^{-1} < 1$. If $s, s' \in \{0,1\}^D$ are distinct, let $m = \min\{k \in D : s_k \neq s'_k\}$, assume without loss of generality that $s_m = 1$ and $s'_m = 0$, and pick $k_1 \in \N_0 \setminus D$ with $k_1 > m$. Then $c_n(s) = c_n(s')$ for $n \le m$, while $c_n(s) - c_n(s') \ge -(q_n - 1)$ for all $n \ge m + 2$, with a gain of at least $1$ at $n = k_1 + 1$ because $c_{k_1+1}(s) = c_{k_1+1}(s') = 0$ and $q_{k_1+1} - 1 \ge 1$. Applying~\eqref{eq:telescope} at $M = m + 1$ yields
+\begin{align*}
+  x(s) - x(s')
+  &= \frac{1}{a_{m+1}} + \sum_{n=m+2}^{\infty} \frac{c_n(s) - c_n(s')}{a_n} \\
+  &\ge \frac{1}{a_{m+1}} - \left(\frac{1}{a_{m+1}} - \frac{1}{a_{k_1+1}}\right)
+  = \frac{1}{a_{k_1+1}} > 0.
+\end{align*}
+Since $x(s), x(s') \in [0,1)$, we have $0 < x(s) - x(s') < 1$, so $x(s) - x(s') \notin \Z$ and $\Phi(s) \neq \Phi(s')$. Hence $\Phi\colon \{0,1\}^D \to \T$ is injective.
+
+It remains to verify that $\Phi(s) \in t_{(a_k)}(\T) \cap t^s_{(d_n)}(\T)$ for every $s \in \{0,1\}^D$. For each $k \in \N_0$, let $j(k) = \min\{i \in D : i \ge k\}$. Because $c_{i+1}(s) = 0$ for all $k \le i < j(k)$, we may split $a_k x(s) = P_k(s) + R_k(s)$, where
+\[
+  P_k(s) = \sum_{i=0}^{k-1} c_{i+1}(s)\frac{a_k}{a_{i+1}} \in \Z,
+  \qquad
+  R_k(s) = a_k \sum_{n=j(k)+1}^{\infty} \frac{c_n(s)}{a_n}.
+\]
+Using $c_{j(k)+1}(s) \le 1$, $c_n(s) \le q_n - 1$ for $n \ge j(k) + 2$, and~\eqref{eq:telescope} at $M = j(k) + 1$, we obtain
+\[
+  0 \le R_k(s) \le a_k\left(\frac{1}{a_{j(k)+1}} + \frac{1}{a_{j(k)+1}}\right) = \frac{2 a_k}{a_{j(k)+1}}.
+\]
+Since $j(k) \ge k$, we have $a_k \mid a_{j(k)}$ and $a_{j(k)+1} = a_{j(k)} q_{j(k)+1} \ge a_k q_{j(k)+1}$, whence $\|a_k \Phi(s)\| = \|\pi(R_k(s))\| \le R_k(s) \le 2/q_{j(k)+1}$. As $k \to \infty$, $j(k) \ge k \to \infty$ inside $D$, so $q_{j(k)+1} \to \infty$ and $\Phi(s) \in t_{(a_k)}(\T)$.
+
+Now take any $n \in \N_0 \setminus L(D)$, written $n = N_k + r - 1$ with $k = k(n) \notin D$ and $1 \le r < q_{k+1}$, so $d_n = r a_k$. Because $k \notin D$, we have $j(k) \ge k + 1$, so $a_{k+1} \mid a_{j(k)}$ and $a_{j(k)+1} \ge a_{k+1} q_{j(k)+1}$. Using $r P_k(s) \in \Z$ and $r a_k < q_{k+1} a_k = a_{k+1}$, we obtain
+\[
+  \|d_n \Phi(s)\| = \|\pi(r R_k(s))\| \le r R_k(s) \le \frac{2 r a_k}{a_{j(k)+1}} < \frac{2 a_{k+1}}{a_{j(k)+1}} \le \frac{2}{q_{j(k)+1}}.
+\]
+Given $\varepsilon > 0$, choose $K_\varepsilon \in \N_0$ so that $2/q_{i+1} < \varepsilon$ for all $i \in D$ with $i \ge K_\varepsilon$. Every $n \ge N_{K_\varepsilon}$ outside $L(D)$ has $j(k(n)) > k(n) \ge K_\varepsilon$ in $D$ and therefore satisfies $\|d_n \Phi(s)\| < \varepsilon$. Hence $\{n \in \N_0 : \|d_n \Phi(s)\| \ge \varepsilon\} \subseteq \{0, \dots, N_{K_\varepsilon} - 1\} \cup L(D)$, which has natural density zero because $d(L(D)) = 0$. Thus $\Phi(s) \in t^s_{(d_n)}(\T)$. Since $D$ is infinite, $|\{0,1\}^D| = \cfracc$, and the injection $\Phi\colon \{0,1\}^D \hookrightarrow t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T) \subseteq \T$ yields $|t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)| = \cfracc$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:counterexample}}
+
+The idea is to interleave one slowly growing odd exponent $2j+1$ with two rapidly growing even exponents $4j+2$ and $4j+4$ so that every block index $k \not\equiv 0 \pmod 3$ sets a new record exponent exceeding all preceding ones (forcing $2$-step exponential growth), while the blocks at $k = 3j$ remain mesoscopic beneath the preceding block $3j-1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:counterexample}]
+Define $\sigma\colon \N_{\ge 1} \to \N_{\ge 1}$ by
+\[
+  \sigma(3j+1) = 2j+1, \qquad \sigma(3j+2) = 4j+2, \qquad \sigma(3j+3) = 4j+4
+  \qquad (j \in \N_0),
+\]
+so that $q_n = 2^{\sigma(n)}$ for all $n \ge 1$. Every positive integer $m$ is uniquely of the form $2j+1$ ($m$ odd), $4j+2$ ($m \equiv 2 \pmod 4$), or $4j+4$ ($m \equiv 0 \pmod 4$) for some $j \in \N_0$. Hence $\sigma$ is a bijection on $\N_{\ge 1}$, $n \mapsto q_n$ is a bijection onto $\{2^m : m \ge 1\}$, and $q_{k+1} \ge 2$ for every $k \in \N_0$.
+
+To establish failure of weak dli, let $k \in \N_0$ satisfy $k \not\equiv 0 \pmod 3$, and write $k = 3j + r$ with $j \in \N_0$ and $r \in \{1, 2\}$. Then $\sigma(k+1) = 4j + 2r$ and $w_k = 2^{4j+2r} - 1$. Every preceding index $0 \le i < k$ satisfies $\sigma(i+1) \le 4j + 2r - 1$: writing $i = 3t + s$ ($s \in \{0,1,2\}$), we have $2t + 1 \le 2j + 1 \le 4j + 2r - 1$ for $s = 0$ ($t \le j$), $4t + 2 \le 4j + 2r - 2$ for $s = 1$ ($t < j$ if $r = 1$, $t \le j$ if $r = 2$), and $4t + 4 \le 4j < 4j + 2r$ for $s = 2$ ($t < j$). Since $\sigma$ is injective, $\sigma(1), \dots, \sigma(k)$ are pairwise distinct integers in $\{1, \dots, 4j + 2r - 1\}$, so
+\[
+  N_k = \sum_{i=0}^{k-1} \bigl(2^{\sigma(i+1)} - 1\bigr)
+  < \sum_{m=1}^{4j+2r-1} 2^m
+  = 2^{4j+2r} - 2
+  < w_k.
+\]
+Thus $N_{k+1} = N_k + w_k > 2 N_k$ whenever $k \not\equiv 0 \pmod 3$. For any $k \in \N_0$, at least one of $k$ and $k + 1$ is not divisible by $3$: if $k \not\equiv 0 \pmod 3$, then $N_{k+2} > N_{k+1} > 2 N_k$; if $k \equiv 0 \pmod 3$, then $k + 1 \not\equiv 0 \pmod 3$, so $N_{k+2} > 2 N_{k+1} > 2 N_k$ (noting $N_1 = 1 > 0 = N_0$ at $k = 0$). Hence $N_k < \frac{1}{2} N_{k+2}$ for every $k \in \N_0$, and Theorem~\ref{thm:char}(1) (with $g = 2$, $\lambda = 1/2$, $k_0 = 0$) proves that $(a_k)$ is not weakly dli.
+
+Finally, let $D = \{3j : j \in \N_0\}$. Along $D$, we have $q_{3j+1} = 2^{2j+1} \to \infty$. For every $j \ge 1$, the preceding block $3j - 1 = 3(j-1) + 2$ has length $w_{3j-1} = 2^{4j} - 1$, while $w_0 = 1$, so $N_{3j+1} > N_{3j} \ge w_0 + w_{3j-1} = 2^{4j}$ and therefore
+\[
+  \frac{w_{3j}}{N_{3j+1}} < \frac{2^{2j+1}}{2^{4j}} = 2^{1-2j} \xrightarrow[j \to \infty]{} 0.
+\]
+By Theorem~\ref{thm:char}(2), $d(L(D)) = 0$, and Theorem~\ref{thm:char}(3) concludes that $|t^s_{(d_n)}(\T) \cap t_{(a_k)}(\T)| = \cfracc$.
+\end{proof}
+
+\begin{remark}[Complete block-growth dichotomy and Problem~3.25]\label{rem:dichotomy}
+In the published version of~\cite{DGA25} (summarized in the authors' follow-up~\cite[Definition~1.14 and Theorem~1.19]{DGA26}), Das, Ghosh, and Aziz showed that when $(a_k)$ is not weakly dli, $t^s_{(d_n)}(\T) = t_{(d_n)}(\T)$ holds if and only if $\overline{d}(L(D)) > 0$ for every $q$-divergent set $D$. Combining that equality with~\cite[Theorem~3.8]{DGA25}, \cite[Corollary~2.4]{DG24}, and Theorem~\ref{thm:char} yields an explicit block-growth dichotomy for the canonical sequence $(d_n)$: the subgroup $t^s_{(d_n)}(\T)$ is countable if and only if $(N_k)$ has uniform $g$-step exponential growth ($N_k \le \lambda N_{k+g}$ for some $g \ge 1$, $\lambda \in (0,1)$, and all large $k$) and $(w_k)$ admits no mesoscopic subsequence ($w_{k_j} \to \infty$ with $w_{k_j}/N_{k_j+1} \to 0$); otherwise $|t^s_{(d_n)}(\T)| = \cfracc$. Theorem~\ref{thm:counterexample} shows that the separating regime is already populated by permutations of $\{2^m : m \ge 1\}$, and in particular that Problem~3.25 of~\cite{DGA25} (characterizability of $t^s_{(d_n)}(\T)$ outside the weakly dense dli regime) cannot be deduced from countability via Dikranjan and Kunen~\cite{DK07}.
+\end{remark}
+
+\section*{Verification and Acknowledgments}
+
+The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at \url{https://doi.org/10.5281/zenodo.24985491}.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{DG24}
+P. Das and A. Ghosh,
+\emph{Characterized subgroups related to some non-arithmetic sequence of integers},
+Mediterr. J. Math. \textbf{21} (2024), no.~5, Paper No.~164.
+\href{https://doi.org/10.1007/s00009-024-02708-y}{doi:10.1007/s00009-024-02708-y}.
+
+\bibitem{DG25}
+P. Das and A. Ghosh,
+\emph{Statistically characterized subgroups related to some non-arithmetic sequence of integers},
+Expo. Math. \textbf{43} (2025), no.~3, Paper No.~125653.
+\href{https://doi.org/10.1016/j.exmath.2025.125653}{doi:10.1016/j.exmath.2025.125653},
+\href{https://arxiv.org/abs/2404.15905}{arXiv:2404.15905}.
+
+\bibitem{DGA25}
+P. Das, A. Ghosh, and T. Aziz,
+\emph{Statistically characterized subgroups related to some nonarithmetic sequence of integers II (characterization for countable subgroups)},
+J. Lond. Math. Soc. (2) \textbf{112} (2025), no.~6, e70365.
+\href{https://doi.org/10.1112/jlms.70365}{doi:10.1112/jlms.70365},
+\href{https://arxiv.org/abs/2501.13626}{arXiv:2501.13626}.
+
+\bibitem{DGA26}
+P. Das, A. Ghosh, and T. Aziz,
+\emph{Statistically characterized subgroups related to arithmetic-type sequence of integers},
+preprint, 2026,
+\href{https://arxiv.org/abs/2605.16577}{arXiv:2605.16577}.
+
+\bibitem{DDB20}
+D. Dikranjan, P. Das, and K. Bose,
+\emph{Statistically characterized subgroups of the circle},
+Fund. Math. \textbf{249} (2020), no.~2, 185--209.
+\href{https://doi.org/10.4064/fm690-8-2019}{doi:10.4064/fm690-8-2019}.
+
+\bibitem{DI14}
+D. Dikranjan and D. Impieri,
+\emph{Topologically torsion elements of the circle group},
+Comm. Algebra \textbf{42} (2014), no.~2, 600--614.
+\href{https://doi.org/10.1080/00927872.2012.719055}{doi:10.1080/00927872.2012.719055}.
+
+\bibitem{DK07}
+D. Dikranjan and K. Kunen,
+\emph{Characterizing subgroups of compact abelian groups},
+J. Pure Appl. Algebra \textbf{208} (2007), no.~1, 285--291.
+\href{https://doi.org/10.1016/j.jpaa.2005.12.011}{doi:10.1016/j.jpaa.2005.12.011}.
+
+\bibitem{Sa80}
+T. \v{S}al\'at,
+\emph{On statistically convergent sequences of real numbers},
+Math. Slovaca \textbf{30} (1980), no.~2, 139--150.
+
+\bibitem{We25}
+H. Weber,
+\emph{A note on characterized and statistically characterized subgroups of $\mathbb{T} = \mathbb{R}/\mathbb{Z}$},
+Math. Slovaca \textbf{75} (2025), no.~6, 1305--1310.
+\href{https://doi.org/10.1515/ms-2025-0095}{doi:10.1515/ms-2025-0095},
+\href{https://arxiv.org/abs/2504.05487}{arXiv:2504.05487}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
